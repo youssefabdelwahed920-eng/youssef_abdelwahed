@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[YOUSSEF ABDELWAHED] – Designer & Front-End Developer</title>
+<meta name="description" content="Portfolio of [YOUSSEF ABDELWAHED], a designer who builds responsive websites with HTML, CSS and JavaScript.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --hue:215;
+  --accent:hsl(var(--hue) 70% 42%);
+  --tint:hsl(var(--hue) 60% 94%);
+  --ink:#000000;
+  --muted:#203de5;
+  --paper:#ffffffd8;
+  --line:#1439ef;
+  --head:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"DM Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:400 1.0625rem/1.65 var(--body);color:var(--ink);background:var(--paper)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+header.top{padding:1.25rem 0}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.logo{font:800 1.25rem var(--head);text-decoration:none}
+nav a{margin-left:1.5rem;text-decoration:none;color:var(--muted);font-weight:500}
+nav a:hover{color:var(--accent)}
+
+/* Hero */
+.hero{padding:3rem 0 4.5rem}
+.hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:3rem;align-items:center}
+h1{font:800 clamp(2.5rem,6vw,4.75rem)/1.02 var(--head);letter-spacing:-.03em}
+h1 span{color:var(--accent);transition:color .2s}
+.lead{max-width:52ch;margin:1.5rem 0 2rem;color:var(--muted);font-size:1.15rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:999px;font-weight:500;text-decoration:none;border:2px solid var(--accent)}
+.btn.fill{background:var(--accent);color:#fff}
+.btn.line{color:var(--accent)}
+.btn:hover{filter:brightness(.92)}
+.photo{position:relative;aspect-ratio:4/5;border-radius:50% 50% 1.5rem 1.5rem / 38% 38% 1.5rem 1.5rem;background:var(--tint);overflow:hidden;display:grid;place-items:center;border:2px solid var(--accent);transition:background .2s,border-color .2s}
+.photo b{font:800 5rem var(--head);color:var(--accent)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* The memorable moment: live accent picker */
+.picker{margin-top:2.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:1rem 1.25rem;background:var(--tint);border-radius:1rem;max-width:34rem}
+.picker label{font-weight:500}
+.picker input{flex:1;min-width:140px;height:.9rem;border-radius:99px;appearance:none;background:linear-gradient(90deg,hsl(0 70% 50%),hsl(60 70% 50%),hsl(120 70% 45%),hsl(180 70% 45%),hsl(240 70% 55%),hsl(300 70% 50%),hsl(360 70% 50%));cursor:pointer}
+.picker input::-webkit-slider-thumb{appearance:none;width:1.6rem;height:1.6rem;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.picker input::-moz-range-thumb{width:1.3rem;height:1.3rem;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.picker output{font:500 .9rem var(--body);color:var(--muted);min-width:7ch}
+
+/* Sections */
+section{padding:4.5rem 0;border-top:1px solid var(--line)}
+h2{font:800 clamp(1.8rem,3.5vw,2.6rem)/1.1 var(--head);letter-spacing:-.02em;margin-bottom:2rem}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.about p+p{margin-top:1rem}
+.about p{max-width:60ch}
+.skills{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+.skills li,.tags li{background:var(--tint);color:var(--ink);padding:.25rem .8rem;border-radius:999px;font-size:.9rem;transition:background .2s}
+dl.facts{display:grid;gap:1.25rem;align-content:start}
+dl.facts dt{font:800 1.1rem var(--head)}
+dl.facts dd{color:var(--muted)}
+
+/* Projects as an editorial list */
+.project{display:grid;grid-template-columns:minmax(120px,200px) 1fr auto;gap:1.5rem 2rem;padding:1.75rem 0;border-top:1px solid var(--line);align-items:start}
+.project:first-of-type{border-top:0}
+.thumb{aspect-ratio:4/3;border-radius:.75rem;display:grid;place-items:center;font:800 1.6rem var(--head);color:#fff}
+.project h3{font:800 1.4rem var(--head);margin-bottom:.4rem}
+.project p{color:var(--muted);max-width:58ch}
+.tags{list-style:none;padding:0;display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.9rem}
+.links{display:flex;flex-direction:column;gap:.4rem;font-weight:500}
+.links a{color:var(--accent)}
+
+footer{padding:4rem 0;background:var(--ink);color:#e8edf1}
+footer h2{color:#fff}
+footer a{color:#fff;text-underline-offset:4px}
+footer ul{list-style:none;padding:0;display:grid;gap:.5rem}
+small{display:block;margin-top:2.5rem;color:#9aa8b4}
+
+@media(max-width:760px){
+  .hero .wrap,.about{grid-template-columns:1fr}
+  .photo{max-width:320px}
+  .project{grid-template-columns:1fr}
+  .links{flex-direction:row;gap:1.25rem}
+  nav a{margin:0 1rem 0 0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">YOUSSEF ABDELWAHED</a>
+    
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>I design it, then I <span>build it.</span></h1>
+        <p class="lead">I'm [Youssef Abdelwahed], a designer with front-end training. I turn ideas into responsive websites using HTML, CSS and JavaScript.</p>
+        <div class="btns">
+          <a class="btn fill" href="#work">See my work</a>
+          <a class="btn line" href="#contact">Get in touch</a>
+        </div>
+        <div class="picker">
+          <label for="hue">Try it: change my accent colour</label>
+          <input id="hue" type="range" min="0" max="360" value="215" aria-describedby="hueOut">
+          <output id="hueOut" for="hue">Hue 215°</output>
+        </div>
+      </div>
+      <div class="photo">
+        <b aria-hidden="true">YN</b>
+        <!-- Replace photo.jpg with your portrait (keep the file next to index.html) -->
+       <a href="https://ibb.co/xqSg0ns8"><img src="https://i.ibb.co/DfDMyBbg/5787244088498262147.jpg" alt="5787244088498262147" border="0"></a>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2>About me</h2>
+        <p>I'm a designer who found that the best way to bring an idea to life is to build it myself. After completing a specialized front-end development course, I took my design background into code and now work on websites from the first sketch to the final line of JavaScript.</p>
+        <p>I care about the details that make a site feel considered: clear layout, readable type, consistent colour, and interactions that behave the way people expect. My design training shapes how I write code, and my code keeps my designs practical.</p>
+        <p>I'm looking for [a junior front-end role / freelance projects] where I can keep growing while building thoughtful, user-friendly interfaces.</p>
+        <ul class="skills" aria-label="Skills">
+          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Spinning and weaving engineer</li><li>College of Applied Arts</li><li>[Illustrator]</li>
+        </ul>
+      </div>
+      <dl class="facts">
+        <div><dt>What I do</dt><dd>Website design and development, brand identity, interactive tools.</dd></div>
+        <div><dt>How I work</dt><dd>Sketch, design, build in plain HTML, CSS and JavaScript, then test on phone and desktop.</dd></div>
+        <div><dt>Based in</dt><dd>[damietta]</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <div id="projects"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p style="max-width:50ch;margin-bottom:1.5rem">Have a project or a role in mind? I'd like to hear about it.</p>
+    <ul>
+      <li><a href="youssefabdelwahed920@gmail.com">youssefabdelwahed920@gmail.com</a></li>
+      <li><a href="https://www.instagram.com/yousef_3bdelwa7ed?cnvx=c21lejFsam4zZzl4&utm_source=qr">instagram</a></li>
+      <li><a href="https://github.com/youssefabdelwahed920-eng">github</a></li>
+      <li><a href="01028028742">01028028742</a></li>
+    </ul>
+    <small>© <span id="yr"></span> YOUSSEF ABDELWAHED</small>
+  </div>
+</footer>
+
+<script>
+// Edit this list: change text, tags and links. Set hue (0–360) for each project's colour block.
+const projects = [
+ {
+  name: "Burger Shop",
+  img: "https://static.vecteezy.com/system/resources/previews/005/085/502/non_2x/burger-logo-free-vector.jpg",
+  hue: 30,
+  tags: ["HTML", "CSS"],
+  text: "A website designed for a burger shop with a clear layout and menu presentation.",
+  demo: "https://youssefabdelwahed920-eng.github.io/burger_shop/",
+  code: "https://github.com/youssefabdelwahed920-eng/burger_shop"
+},
+ {
+  name: "Vento Store",
+  hue: 210,
+  img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQp2bMxQ9E3-v1zJxjV_w7GSRzNAQv50jwhHeJSa1e3Rg&s",
+  tags: ["HTML", "CSS"],
+  text: "An online storefront layout designed for apparel and modern retail display.",
+  demo: "https://youssefabdelwahed920-eng.github.io/vento_store/",
+  code: "https://github.com/youssefabdelwahed920-eng/vento_store"
+},
+{
+  name: "Elwahed Pharmacy",
+  hue: 165,
+   img: "https://www.4help.com/admin/imgs/categories/19/IMG_7709.png",
+  tags: ["HTML", "CSS"],
+  text: "A website designed for El Wafa pharmacy with clear sections, departments, and service presentation.",
+  demo: "https://youssefabdelwahed920-eng.github.io/-pharmacy/",
+  code: "https://github.com/youssefabdelwahed920-eng/-pharmacy"
+},
+{
+  name: "Educational platform",
+  hue: 165,
+   img: "https://api2025.bassthalk.com/courses_images/tNtUYqF0oDpov5rA6eTHtMyVz2sEU7JrGvXZgy2U.jpg",
+  tags: ["HTML", "CSS"],
+  text: "A responsive e-learning platform built for Mr. Mohamed Salah to deliver high school Arabic courses, featuring student dashboards, video streaming, and interactive online exams.",
+  demo: "https://youssefabdelwahed920-eng.github.io/manasa/",
+  code: "https://github.com/youssefabdelwahed920-eng/manasa"
+},
+ {
+  name: "SpongeBob",
+  hue: 48,
+  tags: ["HTML", "CSS","JavaScript"],
+    img: "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/1f2230f3-d395-4701-9831-457e72d51cdf/df6r3vb-0d04d0c4-78b2-4526-8b68-d92a8e3b2c84.png/v1/fill/w_1280,h_1242/spongebob_squarepants_club_logo_by_appleberries22_df6r3vb-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI0MiIsInBhdGgiOiIvZi8xZjIyMzBmMy1kMzk1LTQ3MDEtOTgzMS00NTdlNzJkNTFjZGYvZGY2cjN2Yi0wZDA0ZDBjNC03OGIyLTQ1MjYtOGI2OC1kOTJhOGUzYjJjODQucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.VOmt_y_GJbcFG0AoK3_Mcqyd87NUMVz9D80SV3DxbBY",
+  text: "A playful, colorful webpage inspired by SpongeBob with expressive styling and structured sections.",
+  demo: "https://youssefabdelwahed920-eng.github.io/spongebob/",
+  code: "https://github.com/youssefabdelwahed920-eng/spongbob"
+},
+ {
+  name: "The Egyptian Museum",
+  hue: 38,
+     img: "https://mir-s3-cdn-cf.behance.net/project_modules/fs/3b5f0822313285.5631037ab9157.jpg",
+  tags: ["HTML", "CSS"],
+  text: "A website showcasing The Egyptian Museum with structured sections, visual hierarchy, and clear layout.",
+  demo: "https://youssefabdelwahed920-eng.github.io/The-Egyptian-Museum/",
+  code: "https://github.com/youssefabdelwahed920-eng/The-Egyptian-Museum"
+},
+ {
+  name: "Color Wheel Tool",
+  hue: 280,
+     img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8oCDDNZgd47XoARPta59wfR-rMntnEn6177QbsGf6SQvunCyzrwrIF4w&s=10",
+  tags: ["HTML", "CSS", "JavaScript"],
+  text: "An interactive color wheel tool designed to explore color relationships, harmonies, and visual combinations.",
+  demo: "https://youssefabdelwahed920-eng.github.io/Color-wheel-tool/",
+  code: "https://github.com/youssefabdelwahed920-eng/Color-wheel-tool"
+},
+ {
+  name: "Calculator",
+  hue: 200,
+     img: "https://play-lh.googleusercontent.com/KI9gnedIvH6ScojZQ3umFlTdXJdp_Wj16I1Fs9yNt4QPXV60Lx69dGaXW4f1LrV56HB-ij43h8TwPROhRGBBVA=s0-br30",
+  tags: ["HTML", "CSS", "JavaScript"],
+  text: "A clean, responsive calculator web app built with interactive controls and clear layout.",
+  demo: "https://youssefabdelwahed920-eng.github.io/Calculator/",
+  code: "https://github.com/youssefabdelwahed920-eng/Calculator"
+},
+  {
+  name: "Login Page",
+  hue: 220,
+    img: "https://static.vecteezy.com/system/resources/thumbnails/021/919/677/small_2x/login-icon-in-trendy-flat-style-isolated-on-white-background-approach-symbol-for-your-web-site-design-logo-app-ui-illustration-eps10-flat-style-for-graphic-design-vector.jpg",
+  tags: ["HTML", "CSS",],
+  text: "A clean, responsive login interface with form validation and interactive feedback.",
+  demo: "https://youssefabdelwahed920-eng.github.io/Login-page/",
+  code: "https://github.com/youssefabdelwahed920-eng/Login-page"
+},
+];
+
+const list = document.getElementById("projects");
+projects.forEach(p => {
+  const el = document.createElement("article");
+  el.className = "project";
+  const initials = p.name.split(" ").map(w => w[0]).slice(0, 2).join("");
+  el.innerHTML = `
+    <div class="thumb"><img src="${p.img || ""}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;"></div>
+    <div>
+      <h3>${p.name}</h3>
+      <p>${p.text}</p>
+      <ul class="tags">${p.tags.map(t => `<li>${t}</li>`).join("")}</ul>
+    </div>
+   
+    <div class="links">
+      <a href="${p.demo || "#"}" target="_blank" aria-label="Live demo of ${p.name}">Live demo</a>
+      <a href="${p.code || "#"}" target="_blank" aria-label="Source code for ${p.name}">Source code</a>
+    </div>
+  `;
+  list.appendChild(el);
+});
+
+const hue = document.getElementById("hue");
+const out = document.getElementById("hueOut");
+hue.addEventListener("input", () => {
+  document.documentElement.style.setProperty("--hue", hue.value);
+  out.textContent = "Hue " + hue.value + "°";
+});
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
